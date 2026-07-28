@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>술집 주문 관리</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <h1>🍺 술집 주문 관리</h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="order">주문</button>
+      <button class="tab-btn" data-tab="sales">매출</button>
+      <button class="tab-btn" data-tab="settings">설정</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 주문 탭 -->
+    <section id="tab-order" class="tab-panel active">
+      <div class="tables-grid" id="tablesGrid"></div>
+    </section>
+
+    <!-- 매출 탭 -->
+    <section id="tab-sales" class="tab-panel">
+      <div class="sales-header">
+        <label>날짜 선택
+          <input type="date" id="salesDate">
+        </label>
+        <div class="sales-total-card">
+          <span class="label">선택 날짜 매출 합계</span>
+          <span class="amount" id="salesDayTotal">0원</span>
+        </div>
+        <div class="sales-total-card alt">
+          <span class="label">전체 누적 매출</span>
+          <span class="amount" id="salesAllTotal">0원</span>
+        </div>
+        <button id="resetDaySalesBtn" class="btn danger">선택 날짜 매출 초기화</button>
+      </div>
+      <div class="sales-list" id="salesList"></div>
+    </section>
+
+    <!-- 설정 탭 -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-block">
+        <h2>테이블 설정</h2>
+        <div class="row">
+          <label>테이블 개수
+            <input type="number" id="tableCountInput" min="1" max="50">
+          </label>
+          <button id="applyTableCount" class="btn primary">적용</button>
+        </div>
+      </div>
+
+      <div class="settings-block">
+        <h2>메뉴 관리</h2>
+        <form id="menuForm" class="row wrap">
+          <label>메뉴명
+            <input type="text" id="menuName" required placeholder="예: 참이슬">
+          </label>
+          <label>가격
+            <input type="number" id="menuPrice" required min="0" step="100" placeholder="예: 5000">
+          </label>
+          <label>카테고리
+            <input type="text" id="menuCategory" placeholder="예: 주류" list="categoryList">
+            <datalist id="categoryList"></datalist>
+          </label>
+          <button type="submit" class="btn primary">메뉴 추가</button>
+        </form>
+        <div class="menu-manage-list" id="menuManageList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 테이블 주문 모달 -->
+  <div id="orderModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTableTitle">테이블</h2>
+        <button id="closeModal" class="btn ghost">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="menu-pane">
+          <div id="menuCategories"></div>
+        </div>
+        <div class="order-pane">
+          <h3>주문 내역</h3>
+          <div class="order-items" id="orderItems"></div>
+          <div class="order-total">
+            합계 <span id="orderTotal">0원</span>
+          </div>
+          <div class="order-actions">
+            <button id="cancelOrderBtn" class="btn danger">주문 취소</button>
+            <button id="completeOrderBtn" class="btn success">결제 완료</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 확인 다이얼로그 (브라우저 기본 confirm 대체) -->
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="confirm-box">
+      <p id="confirmMessage"></p>
+      <div class="confirm-actions">
+        <button id="confirmCancelBtn" class="btn ghost-outline">취소</button>
+        <button id="confirmOkBtn" class="btn primary">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>
