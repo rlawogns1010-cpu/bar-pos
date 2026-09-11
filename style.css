@@ -83,6 +83,8 @@ main { flex: 1; padding: 20px; max-width: 1100px; width: 100%; margin: 0 auto; }
 .table-card .status { margin-top: 6px; font-size: 0.8rem; color: var(--text-dim); }
 .table-card.occupied .status { color: var(--amber-strong); font-weight: 600; }
 .table-card .amount { margin-top: 4px; font-size: 1rem; color: var(--amber-strong); font-weight: 600; }
+.table-card .time-info { margin-top: 4px; font-size: 0.72rem; color: var(--text-dim); white-space: nowrap; }
+.table-card .time-info.elapsed { margin-top: 1px; color: var(--amber-strong); font-weight: 600; }
 
 /* Buttons */
 .btn {
@@ -202,6 +204,7 @@ input[type=text], input[type=number], input[type=date] {
   border-bottom: 1px solid var(--border);
 }
 .modal-header h2 { margin: 0; color: var(--amber-strong); }
+.modal-time-info { margin-top: 3px; font-size: 0.8rem; color: var(--text-dim); min-height: 1em; }
 
 .modal-body { display: flex; flex: 1; overflow: hidden; }
 

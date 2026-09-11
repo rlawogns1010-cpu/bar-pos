@@ -40,6 +40,17 @@ function formatWon(n) {
   return n.toLocaleString('ko-KR') + '원';
 }
 
+function formatClock(ts) {
+  return new Date(ts).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+}
+
+function formatElapsed(startedAt) {
+  const totalMin = Math.max(0, Math.floor((Date.now() - startedAt) / 60000));
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return h > 0 ? `${h}시간 ${m}분 경과` : `${m}분 경과`;
+}
+
 function showConfirm(message) {
   return new Promise(resolve => {
     const overlay = document.getElementById('confirmModal');
@@ -103,7 +114,11 @@ function renderTables() {
     card.innerHTML = `
       <div class="num">테이블 ${i}</div>
       <div class="status">${occupied ? '주문중' : '비어있음'}</div>
-      ${occupied ? `<div class="amount">${formatWon(orderTotal(order))}</div>` : ''}
+      ${occupied ? `
+        <div class="amount">${formatWon(orderTotal(order))}</div>
+        <div class="time-info">${formatClock(order.startedAt)} 시작</div>
+        <div class="time-info elapsed">${formatElapsed(order.startedAt)}</div>
+      ` : ''}
     `;
     card.addEventListener('click', () => openTableModal(tableId));
     grid.appendChild(card);
@@ -116,12 +131,21 @@ const modal = document.getElementById('orderModal');
 function openTableModal(tableId) {
   activeTableId = tableId;
   if (!state.orders[tableId]) {
-    state.orders[tableId] = { items: [], startedAt: Date.now() };
+    state.orders[tableId] = { items: [], startedAt: null };
   }
   document.getElementById('modalTableTitle').textContent = `테이블 ${tableId}`;
   renderMenuPane();
   renderOrderItems();
   modal.classList.remove('hidden');
+}
+
+function updateModalTimeInfo() {
+  const order = state.orders[activeTableId];
+  const el = document.getElementById('modalTimeInfo');
+  if (!el) return;
+  el.textContent = order && order.startedAt
+    ? `${formatClock(order.startedAt)} 시작 · ${formatElapsed(order.startedAt)}`
+    : '';
 }
 
 function closeModalFn() {
@@ -157,12 +181,14 @@ function renderMenuPane() {
 
 function addItemToOrder(menuItem) {
   const order = state.orders[activeTableId];
+  const isFirstItem = order.items.length === 0;
   const existing = order.items.find(it => it.menuId === menuItem.id);
   if (existing) {
     existing.qty += 1;
   } else {
     order.items.push({ menuId: menuItem.id, name: menuItem.name, price: menuItem.price, qty: 1 });
   }
+  if (isFirstItem) order.startedAt = Date.now();
   saveState();
   renderOrderItems();
 }
@@ -204,6 +230,7 @@ function renderOrderItems() {
     });
   }
   document.getElementById('orderTotal').textContent = formatWon(orderTotal(order));
+  updateModalTimeInfo();
 }
 
 document.getElementById('cancelOrderBtn').addEventListener('click', async () => {
@@ -367,3 +394,8 @@ document.getElementById('resetDaySalesBtn').addEventListener('click', async () =
 
 /* ---------- Init ---------- */
 renderTables();
+
+setInterval(() => {
+  if (document.getElementById('tab-order').classList.contains('active')) renderTables();
+  if (!modal.classList.contains('hidden')) updateModalTimeInfo();
+}, 30000);

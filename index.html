@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>술집 주문 관리</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -79,7 +79,10 @@
   <div id="orderModal" class="modal-overlay hidden">
     <div class="modal">
       <div class="modal-header">
-        <h2 id="modalTableTitle">테이블</h2>
+        <div>
+          <h2 id="modalTableTitle">테이블</h2>
+          <div class="modal-time-info" id="modalTimeInfo"></div>
+        </div>
         <button id="closeModal" class="btn ghost">✕</button>
       </div>
       <div class="modal-body">
@@ -115,6 +118,6 @@
   <div id="toast" class="toast hidden"></div>
 </div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
